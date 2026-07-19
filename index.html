@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Pro | Panel Administrativo</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+</head>
+<body>
+
+    <!-- ===== LOGIN / REGISTER ===== -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="auth-logo">📊</span>
+                <h2>Analytics<span>Pro</span></h2>
+                <p>Inicia sesión para acceder al panel</p>
+            </div>
+
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="loginEmail" placeholder="tu@correo.com" required />
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="auth-btn">Iniciar sesión</button>
+                <p class="auth-switch">¿No tienes cuenta? <a href="#" id="showRegister">Regístrate</a></p>
+            </form>
+
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="registerName" placeholder="Tu nombre" required />
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="registerEmail" placeholder="tu@correo.com" required />
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required minlength="6" />
+                </div>
+                <button type="submit" class="auth-btn">Crear cuenta</button>
+                <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="showLogin">Inicia sesión</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="dashboard" id="dashboard" style="display:none;">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">📊</span>
+                <span class="sidebar-title">Analytics<span>Pro</span></span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="users">
+                    <span class="nav-icon">👥</span>
+                    <span>Usuarios</span>
+                </a>
+                <a href="#" class="nav-item" data-section="transactions">
+                    <span class="nav-icon">💰</span>
+                    <span>Transacciones</span>
+                </a>
+                <a href="#" class="nav-item" data-section="profile">
+                    <span class="nav-icon">👤</span>
+                    <span>Perfil</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                    <span id="themeIcon">🌙</span>
+                </button>
+                <button class="logout-btn" id="logoutBtn">Cerrar sesión</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <button class="menu-toggle-dash" id="menuToggleDash" aria-label="Abrir menú">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="main-header-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="userGreeting">Bienvenido de vuelta</p>
+                </div>
+                <div class="main-header-actions">
+                    <div class="date-range-selector">
+                        <input type="date" id="startDate" />
+                        <span>—</span>
+                        <input type="date" id="endDate" />
+                        <button class="btn-apply-date" id="applyDate">Aplicar</button>
+                        <button class="btn-reset-date" id="resetDate">✕</button>
+                    </div>
+                    <button class="export-btn" id="exportBtn" title="Exportar datos">📥</button>
+                    <span class="notification-bell" id="notificationBell">🔔</span>
+                    <div class="avatar" id="userAvatar">OR</div>
+                </div>
+            </header>
+
+            <section id="section-dashboard">
+                <div class="kpi-grid" id="kpiGrid">
+                    <div class="kpi-card" draggable="true" data-widget="revenue">
+                        <div class="kpi-icon">💰</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Ingresos totales</span>
+                            <span class="kpi-value" id="totalRevenue">$0</span>
+                            <span class="kpi-change positive" id="revenueChange">+0%</span>
+                        </div>
+                        <span class="drag-handle">⠿</span>
+                    </div>
+                    <div class="kpi-card" draggable="true" data-widget="users">
+                        <div class="kpi-icon">👥</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Usuarios activos</span>
+                            <span class="kpi-value" id="totalUsers">0</span>
+                            <span class="kpi-change positive" id="usersChange">+0%</span>
+                        </div>
+                        <span class="drag-handle">⠿</span>
+                    </div>
+                    <div class="kpi-card" draggable="true" data-widget="orders">
+                        <div class="kpi-icon">🛒</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Pedidos</span>
+                            <span class="kpi-value" id="totalOrders">0</span>
+                            <span class="kpi-change positive" id="ordersChange">+0%</span>
+                        </div>
+                        <span class="drag-handle">⠿</span>
+                    </div>
+                    <div class="kpi-card" draggable="true" data-widget="rating">
+                        <div class="kpi-icon">⭐</div>
+                        <div class="kpi-info">
+                            <span class="kpi-label">Calificación</span>
+                            <span class="kpi-value" id="totalRating">0.0</span>
+                            <span class="kpi-change positive" id="ratingChange">+0.0</span>
+                        </div>
+                        <span class="drag-handle">⠿</span>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Ventas mensuales</h3>
+                            <span class="chart-period" id="barPeriod">Últimos 6 meses</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Distribución de transacciones</h3>
+                            <span class="chart-period">Por estado</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="doughnutChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>📅 Calendario</h3>
+                            <span class="chart-period" id="calendarMonth"></span>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Transacciones recientes</h3>
+                            <span class="chart-period" id="recentCount"></span>
+                        </div>
+                        <div class="recent-transactions" id="recentTransactions"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-users" style="display:none;">
+                <div class="section-header-actions">
+                    <h2>Gestión de Usuarios</h2>
+                    <button class="btn-add" id="addUserBtn">+ Agregar usuario</button>
+                </div>
+                <div class="table-section">
+                    <div class="table-header">
+                        <h3>Lista de usuarios</h3>
+                        <div class="table-controls">
+                            <input type="text" id="userSearch" placeholder="🔍 Buscar usuario..." />
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-transactions" style="display:none;">
+                <div class="section-header-actions">
+                    <h2>Historial de Transacciones</h2>
+                    <span class="total-transactions" id="totalTransactionsDisplay">Total: 0 transacciones</span>
+                </div>
+                <div class="table-section">
+                    <div class="table-header">
+                        <h3>Todas las transacciones</h3>
+                        <div class="table-controls">
+                            <input type="text" id="transSearch" placeholder="🔍 Buscar..." />
+                            <select id="transFilter">
+                                <option value="all">Todos</option>
+                                <option value="completado">Completado</option>
+                                <option value="pendiente">Pendiente</option>
+                                <option value="cancelado">Cancelado</option>
+                            </select>
+                            <button class="btn-export-csv" id="exportCsvBtn">📥 Exportar CSV</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>ID</th><th>Cliente</th><th>Monto</th><th>Estado</th><th>Fecha</th></tr>
+                            </thead>
+                            <tbody id="transTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-profile" style="display:none;">
+                <div class="settings-container">
+                    <h2>Mi Perfil</h2>
+                    <div class="settings-card">
+                        <div class="profile-avatar-container">
+                            <div class="profile-avatar" id="profileAvatar">OR</div>
+                            <button class="btn-avatar-upload" id="avatarUploadBtn">Cambiar foto</button>
+                            <input type="file" id="avatarInput" accept="image/*" style="display:none;" />
+                        </div>
+                        <div class="settings-group">
+                            <label>Nombre completo</label>
+                            <input type="text" id="profileName" placeholder="Tu nombre" />
+                        </div>
+                        <div class="settings-group">
+                            <label>Correo electrónico</label>
+                            <input type="email" id="profileEmail" placeholder="tu@correo.com" />
+                        </div>
+                        <div class="settings-group">
+                            <label>Nueva contraseña</label>
+                            <input type="password" id="profilePassword" placeholder="Dejar en blanco para no cambiar" />
+                        </div>
+                        <button class="btn-save" id="saveProfileBtn">Guardar cambios</button>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Estadísticas personales</h3>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="profile-stat-value" id="profileTotalTrans">0</span>
+                                <span class="profile-stat-label">Transacciones</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="profile-stat-value" id="profileTotalSpent">$0</span>
+                                <span class="profile-stat-label">Total gastado</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="profile-stat-value" id="profileAvgOrder">$0</span>
+                                <span class="profile-stat-label">Promedio por orden</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-settings" style="display:none;">
+                <div class="settings-container">
+                    <h2>Configuración</h2>
+                    <div class="settings-card">
+                        <h3>Preferencias de cuenta</h3>
+                        <div class="settings-group">
+                            <label>Nombre de usuario</label>
+                            <input type="text" id="settingsName" placeholder="Tu nombre" />
+                        </div>
+                        <div class="settings-group">
+                            <label>Correo electrónico</label>
+                            <input type="email" id="settingsEmail" placeholder="tu@correo.com" />
+                        </div>
+                        <button class="btn-save" id="saveSettingsBtn">Guardar cambios</button>
+                    </div>
+                    <div class="settings-card">
+                        <h3>Preferencias de tema</h3>
+                        <div class="settings-group">
+                            <label>Tema actual</label>
+                            <select id="settingsTheme">
+                                <option value="dark">Oscuro</option>
+                                <option value="light">Claro</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===== MODAL AGREGAR USUARIO ===== -->
+    <div class="modal-overlay" id="userModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeUserModal">✕</button>
+            <h2 id="modalTitle">Agregar usuario</h2>
+            <form id="userForm">
+                <input type="hidden" id="editUserId" />
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="userFormName" placeholder="Nombre del usuario" required />
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" id="userFormEmail" placeholder="correo@ejemplo.com" required />
+                </div>
+                <div class="form-group">
+                    <label>Rol</label>
+                    <select id="userFormRole">
+                        <option value="Administrador">Administrador</option>
+                        <option value="Editor">Editor</option>
+                        <option value="Usuario">Usuario</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select id="userFormStatus">
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                    </select>
+                </div>
+                <button type="submit" class="auth-btn">Guardar usuario</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL NOTIFICACIÓN ===== -->
+    <div class="notification-modal" id="notificationModal">
+        <div class="notification-content">
+            <h3>📬 Notificaciones</h3>
+            <ul id="notificationList">
+                <li>✅ Nueva transacción completada: $245.00</li>
+                <li>👤 Nuevo usuario registrado: María González</li>
+                <li>📊 Informe mensual disponible</li>
+                <li>🔔 Actualización del sistema programada</li>
+            </ul>
+            <button class="auth-btn" id="closeNotifications">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATIONS (sin alert) ===== -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
